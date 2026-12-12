@@ -1,0 +1,97 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.2 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36" version="29.5.2">
+  <diagram name="Системный контекст" id="01-context">
+    <mxGraphModel dx="1737" dy="1203" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1734" pageHeight="959" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="freelancer" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=10;fillColor=#084578;strokeColor=#084578;fontColor=#ffffff;fontSize=16;rounded=1;arcSize=28;" value="&lt;b&gt;Фрилансер&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Person]&lt;/span&gt;&lt;br&gt;&lt;br&gt;Самостоятельно ведет клиентов и проекты" vertex="1">
+          <mxGeometry height="114.00480000000002" width="351" x="42" y="158.99759999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="freelancer-head" parent="freelancer" style="ellipse;html=1;aspect=fixed;fillColor=#084578;strokeColor=none;connectable=0;movable=0;resizable=0;" value="" vertex="1">
+          <mxGeometry height="72" width="72" x="139.5" y="-68" as="geometry" />
+        </mxCell>
+        <mxCell id="lead" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=10;fillColor=#084578;strokeColor=#084578;fontColor=#ffffff;fontSize=16;rounded=1;arcSize=28;" value="&lt;b&gt;Руководитель команды&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Person]&lt;/span&gt;&lt;br&gt;&lt;br&gt;Управляет проектами, задачами и финансами" vertex="1">
+          <mxGeometry height="114.00480000000002" width="349.4988" x="479.25059999999996" y="158.99759999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="lead-head" parent="lead" style="ellipse;html=1;aspect=fixed;fillColor=#084578;strokeColor=none;connectable=0;movable=0;resizable=0;" value="" vertex="1">
+          <mxGeometry height="72" width="72" x="138.7494" y="-68" as="geometry" />
+        </mxCell>
+        <mxCell id="executor" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=10;fillColor=#084578;strokeColor=#084578;fontColor=#ffffff;fontSize=16;rounded=1;arcSize=28;" value="&lt;b&gt;Исполнитель&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Person]&lt;/span&gt;&lt;br&gt;&lt;br&gt;Выполняет задачи и учитывает время" vertex="1">
+          <mxGeometry height="114.00480000000002" width="337.5" x="915.75" y="158.99759999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="executor-head" parent="executor" style="ellipse;html=1;aspect=fixed;fillColor=#084578;strokeColor=none;connectable=0;movable=0;resizable=0;" value="" vertex="1">
+          <mxGeometry height="72" width="72" x="132.75" y="-68" as="geometry" />
+        </mxCell>
+        <mxCell id="customer" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=10;fillColor=#084578;strokeColor=#084578;fontColor=#ffffff;fontSize=16;rounded=1;arcSize=28;" value="&lt;b&gt;Заказчик&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[Person]&lt;/span&gt;&lt;br&gt;&lt;br&gt;Следит за проектами и получает материалы" vertex="1">
+          <mxGeometry height="114.00480000000002" width="352.5012" x="1340.2494" y="158.99759999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="customer-head" parent="customer" style="ellipse;html=1;aspect=fixed;fillColor=#084578;strokeColor=none;connectable=0;movable=0;resizable=0;" value="" vertex="1">
+          <mxGeometry height="72" width="72" x="140.2506" y="-68" as="geometry" />
+        </mxCell>
+        <mxCell id="crm" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=10;fillColor=#1168bd;strokeColor=#1168bd;fontColor=#ffffff;fontSize=16;rounded=0;" value="&lt;b&gt;Интеллектуальная CRM&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[System]&lt;/span&gt;&lt;br&gt;&lt;br&gt;Управление клиентами, проектами, финансами и работа с ИИ-ассистентом" vertex="1">
+          <mxGeometry height="131.9976" width="349.4988" x="693.7506" y="402.0012" as="geometry" />
+        </mxCell>
+        <mxCell id="llm" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=10;fillColor=#999999;strokeColor=#999999;fontColor=#ffffff;fontSize=16;rounded=0;" value="&lt;b&gt;Поставщик LLM API&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[External System]&lt;/span&gt;&lt;br&gt;&lt;br&gt;Генерирует ответы и структурированные предложения" vertex="1">
+          <mxGeometry height="114.00480000000002" width="362.9988" x="469.50059999999996" y="647.9976" as="geometry" />
+        </mxCell>
+        <mxCell id="mail" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=10;fillColor=#999999;strokeColor=#999999;fontColor=#ffffff;fontSize=16;rounded=0;" value="&lt;b&gt;Почтовый сервис&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px&quot;&gt;[External System]&lt;/span&gt;&lt;br&gt;&lt;br&gt;Доставляет служебные письма" vertex="1">
+          <mxGeometry height="101.99951999999999" width="337.5" x="918.75" y="654.00024" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="freelancer" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#777777;fontColor=#4b5563;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;dashPattern=7 5;strokeWidth=1.4;" target="crm" value="Ведет клиентов и заказы,&lt;br&gt;работает с ИИ&lt;br&gt;[HTTPS]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="439.69" y="313.02" />
+              <mxPoint x="549" y="360" />
+              <mxPoint x="549" y="360" />
+              <mxPoint x="549" y="360" />
+              <mxPoint x="611.73" y="380.91" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="lead" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#777777;fontColor=#4b5563;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;dashPattern=7 5;strokeWidth=1.4;" target="crm" value="Управляет работой и&lt;br&gt;финансами&lt;br&gt;[HTTPS]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="732.31" y="308.41999999999996" />
+              <mxPoint x="771.57" y="353.97" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="executor" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#777777;fontColor=#4b5563;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;dashPattern=7 5;strokeWidth=1.4;" target="crm" value="Выполняет задачи, вносит&lt;br&gt;трудозатраты&lt;br&gt;[HTTPS]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1005.64" y="308.41999999999996" />
+              <mxPoint x="966.11" y="353.97" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="customer" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#777777;fontColor=#4b5563;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;dashPattern=7 5;strokeWidth=1.4;" target="crm" value="Просматривает проекты и&lt;br&gt;материалы&lt;br&gt;[HTTPS]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1302.35" y="313.02" />
+              <mxPoint x="1197" y="360" />
+              <mxPoint x="1197" y="360" />
+              <mxPoint x="1197" y="360" />
+              <mxPoint x="1128.94" y="382.06" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="crm" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#777777;fontColor=#4b5563;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;dashPattern=7 5;strokeWidth=1.4;" target="llm" value="Запрашивает генерацию&lt;br&gt;[HTTPS / API]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="778.15" y="566.7" />
+              <mxPoint x="741.42" y="606.21" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="crm" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#777777;fontColor=#4b5563;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;dashPattern=7 5;strokeWidth=1.4;" target="mail" value="Отправляет служебные письма&lt;br&gt;[SMTP / TLS]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="961.47" y="568.8299999999999" />
+              <mxPoint x="1001.29" y="611.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
