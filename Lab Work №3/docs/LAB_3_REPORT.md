@@ -248,9 +248,15 @@ export interface AccessReader {
   clientExists(workspaceId: string, clientId: string): Promise<boolean>;
   canAssign(workspaceId: string, userId: string): Promise<boolean>;
 }
+
+export interface OutboxStore {
+  addJob(draftId: string): Promise<void>;
+  pendingJobs(): Promise<string[]>;
+  markPublished(draftId: string): Promise<void>;
+}
 ```
 
-**Что дает:** AccessControl использует интерфейс с методами проверки прав. Методы работы с проектами, черновиками и очередью вынесены в отдельные интерфейсы.
+**Что дает:** `AccessControl` использует `AccessReader` для проверки прав. Методы работы с заданиями находятся отдельно, в `OutboxStore`, и не нужны компоненту проверки доступа.
 
 ### 5.8 DIP - принцип инверсии зависимостей
 
