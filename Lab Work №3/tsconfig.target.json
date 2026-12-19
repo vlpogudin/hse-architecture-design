@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.lab3.json",
+  "compilerOptions": {
+    "outDir": "dist-target",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "exclude": [
+    "src/api/demo.ts",
+    "src/infrastructure/sqlite.ts",
+    "src/infrastructure/stand.ts",
+    "src/infrastructure/local-queue.ts"
+  ]
+}
