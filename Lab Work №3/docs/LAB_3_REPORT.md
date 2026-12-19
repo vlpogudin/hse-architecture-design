@@ -130,7 +130,7 @@ Backend проверяет права пользователя, сохраняе
 | DRY | Проверка плана | [plan.ts](../src/domain/plan.ts), [ai-service.ts](../src/application/ai-service.ts), [pipeline.ts](../src/application/pipeline.ts) | Одни правила для ответа модели, редактирования и подтверждения |
 | SRP | Полномочия и бизнес-сценарий | [access.ts](../src/application/access.ts), [ai-service.ts](../src/application/ai-service.ts) | Изменение правил доступа не требует переписывать сценарий |
 | OCP | Интеграция с LLM | [ports.ts](../src/application/ports.ts), [llm.ts](../src/infrastructure/llm.ts) | Новый адаптер не требует изменения оркестратора |
-| LSP | Подстановка реализации ModelGateway | [fixture.ts](../src/infrastructure/fixture.ts), [scenario.test.cjs](../tests/scenario.test.cjs) | Тест проверяет работу оркестратора с двойником, возвращающим отсутствие плана |
+| LSP | Подстановка реализации базы данных | [sqlite.ts](../src/infrastructure/sqlite.ts), [postgres.ts](../src/infrastructure/postgres.ts) | `SqlUnitOfWork` принимает обе реализации через общий интерфейс `SqlDatabase` |
 | ISP | Разделение портов | [ports.ts](../src/application/ports.ts) | Компоненты зависят только от необходимых методов |
 | DIP | Зависимости прикладного слоя | [pipeline.ts](../src/application/pipeline.ts), [ports.ts](../src/application/ports.ts) | Прикладная логика не зависит от Redis, PostgreSQL или конкретной LLM |
 
@@ -214,20 +214,17 @@ export interface ModelGateway {
 
 ### 5.6 LSP - принцип подстановки Барбары Лисков
 
-**Где:** `src/application/ports.ts`, `tests/scenario.test.cjs`.
+**Где:** `src/infrastructure/sql-repository.ts`, `src/infrastructure/sqlite.ts`, `src/infrastructure/postgres.ts`.
 
-```javascript
-const s = setup(t, {
-  async propose() {
-    return null;
-  },
-});
-const d = await ready(s);
-assert.equal(d.status, "CLARIFICATION_REQUIRED");
-assert.equal(count(s, "projects"), 0);
+```typescript
+export interface SqlDatabase {
+  transaction<T>(work: (db: SqlConnection) => Promise<T>): Promise<T>;
+}
 ```
 
-**Что дает:** в тесте вместо обычной реализации ModelGateway используется двойник, который возвращает null. Пайплайн обрабатывает этот ответ и запрашивает уточнение. Тест проверяет только этот случай и не гарантирует, что все адаптеры соблюдают общий контракт.
+**Что дает:** `SqlUnitOfWork` работает с базой через интерфейс `SqlDatabase`. Ему можно передать реализацию для SQLite или PostgreSQL. Ожидается, что обе сохраняют изменения при успешном выполнении транзакции и откатывают их при ошибке.
+
+Тест проверяет откат на SQLite: при ошибке сохранения задачи проект и задачи не остаются в базе. Для PostgreSQL этот сценарий пока не проверен.
 
 ### 5.7 ISP - принцип разделения интерфейсов
 
