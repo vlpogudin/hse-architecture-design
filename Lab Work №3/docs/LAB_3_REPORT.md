@@ -125,34 +125,33 @@ Backend проверяет права пользователя, сохраняе
 
 | Принцип | Где применен | Фрагмент / файл | Что дает |
 |---|---|---|---|
-| KISS | Создание проекта | [projects.ts](../src/application/projects.ts) | Прямой вызов репозитория без лишней цепочки классов |
+| KISS | Проверка версии черновика | [plan.ts](../src/domain/plan.ts) | Простая проверка входного значения |
 | YAGNI | Пайплайн FR-13 | [pipeline.ts](../src/application/pipeline.ts) | Нет автономных агентов, RAG и отдельных моделей для этапов |
 | DRY | Проверка плана | [plan.ts](../src/domain/plan.ts), [ai-service.ts](../src/application/ai-service.ts), [pipeline.ts](../src/application/pipeline.ts) | Одни правила для ответа модели, редактирования и подтверждения |
 | SRP | Полномочия и бизнес-сценарий | [access.ts](../src/application/access.ts), [ai-service.ts](../src/application/ai-service.ts) | Изменение правил доступа не требует переписывать сценарий |
 | OCP | Интеграция с LLM | [ports.ts](../src/application/ports.ts), [llm.ts](../src/infrastructure/llm.ts) | Новый адаптер не требует изменения оркестратора |
 | LSP | Подстановка реализации базы данных | [sqlite.ts](../src/infrastructure/sqlite.ts), [postgres.ts](../src/infrastructure/postgres.ts) | `SqlUnitOfWork` принимает обе реализации через общий интерфейс `SqlDatabase` |
-| ISP | Разделение портов | [ports.ts](../src/application/ports.ts) | Компоненты зависят только от необходимых методов |
+| ISP | Разделение портов | [ports.ts](../src/application/ports.ts), [access.ts](../src/application/access.ts) | `AccessControl` использует интерфейс для проверки доступа |
 | DIP | Зависимости прикладного слоя | [pipeline.ts](../src/application/pipeline.ts), [ports.ts](../src/application/ports.ts) | Прикладная логика не зависит от Redis, PostgreSQL или конкретной LLM |
 
 ### 5.1 KISS - «делай проще»
 
 **Что означает:** решение должно быть как можно проще.
 
-**Где:** `src/application/projects.ts`.
+**Где:** `src/domain/plan.ts`.
 
 ```typescript
-export class CrmApplicationService {
-  constructor(
-    private readonly store: ProjectStore,
-    private readonly newId: () => string,
-  ) {}
-  createProject(scope: Scope, draftId: string, plan: ProjectPlan) {
-    return this.store.insertProject(scope, draftId, this.newId(), plan);
-  }
+export function parseVersion(value: unknown): number {
+  requireRule(
+    Number.isSafeInteger(value) && Number(value) >= 1,
+    400,
+    "INVALID_VERSION",
+  );
+  return Number(value);
 }
 ```
 
-**Что дает:** сервис создания проекта передаёт данные репозиторию одним вызовом. Для этого не создаются дополнительные классы и сложная последовательность действий.
+**Что дает:** функция проверяет, что версия — положительное целое число, и возвращает её. Для одной проверки не нужна отдельная система обработки версий.
 
 ### 5.2 YAGNI - «не понадобится - не делай»
 
@@ -174,7 +173,7 @@ if (input.clients.length !== 1) {
 }
 ```
 
-**Что дает:** система ищет клиента по имени и при неоднозначности запрашивает уточнение. Для этого сценария не нужны семантический поиск, несколько моделей и универсальный агент.
+**Что дает:** система ищет клиента по имени и при неоднозначности запрашивает уточнение. Для текущего сценария ограничились этим поиском и не стали заранее добавлять семантический поиск или универсального агента.
 
 ### 5.3 DRY - «не повторяйся»
 
@@ -208,6 +207,14 @@ async requireCreate(scope: Scope): Promise<void> {
 
 **Что дает:** AccessControl проверяет права пользователя, AI Application Service управляет черновиком. Правила доступа можно менять отдельно от логики работы с черновиком.
 
+Например, при редактировании `AiApplicationService` сохраняет новую версию черновика, а не определяет правила ролей самостоятельно:
+
+```typescript
+const next = { ...draft, plan, version: draft.version + 1 };
+await unit.saveDraft(next);
+return next;
+```
+
 ### 5.5 OCP - принцип открытости/закрытости
 
 **Что означает:** поведение системы можно расширять без изменения существующей логики.
@@ -220,7 +227,16 @@ export interface ModelGateway {
 }
 ```
 
-**Что дает:** пайплайн обращается к модели через ModelGateway. Для подключения другого поставщика можно добавить новый адаптер и подключить его без изменения пайплайна.
+В проекте уже есть две реализации интерфейса: `FixtureModelGateway` для локального стенда и `ApiModelGateway` для внешней модели. Пайплайн вызывает общий метод:
+
+```typescript
+const raw = await this.model.propose({
+  prompt: input.draft.prompt,
+  client: input.clients[0],
+});
+```
+
+**Что дает:** для подключения другого поставщика можно добавить адаптер `ModelGateway` и передать его пайплайну. Сам вызов `propose` менять не требуется.
 
 ### 5.6 LSP - принцип подстановки Барбары Лисков
 
@@ -234,7 +250,27 @@ export interface SqlDatabase {
 }
 ```
 
-**Что дает:** `SqlUnitOfWork` работает с базой через интерфейс `SqlDatabase`. Ему можно передать реализацию для SQLite или PostgreSQL. Ожидается, что обе сохраняют изменения при успешном выполнении транзакции и откатывают их при ошибке.
+Обе реализации объявлены с этим интерфейсом:
+
+```typescript
+// sqlite.ts
+export class SqliteDatabase implements SqlDatabase {
+  // ...
+}
+
+// postgres.ts
+export class PostgresDatabase implements SqlDatabase {
+  // ...
+}
+```
+
+`SqlUnitOfWork` принимает базу через общий интерфейс:
+
+```typescript
+constructor(private readonly database: SqlDatabase) {}
+```
+
+**Что дает:** `SqlUnitOfWork` может работать с SQLite или PostgreSQL через один интерфейс. От обеих реализаций ожидается сохранение изменений при успехе и откат при ошибке. Проверка этого поведения на SQLite не доказывает его для PostgreSQL, поэтому при подключении PostgreSQL нужно отдельно проверить транзакции.
 
 ### 5.7 ISP - принцип разделения интерфейсов
 
@@ -273,6 +309,13 @@ constructor(
 ```
 
 **Что дает:** пайплайн получает хранилище, модель и механизм уведомлений через интерфейсы. Поэтому его можно проверить с тестовыми реализациями и подключить к целевой инфраструктуре.
+
+Например, локальный стенд создаёт конкретные реализации и передаёт их пайплайну:
+
+```typescript
+const uow = new SqlUnitOfWork(db);
+const worker = new PipelineOrchestrator(uow, model, resultEvents ?? events);
+```
 
 ### Проверка реализации
 
